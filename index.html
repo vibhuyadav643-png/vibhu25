@@ -1,0 +1,700 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"/&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/&gt;</p>
+<p class="p1">&lt;title&gt;Anamika💖 💖&lt;/title&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"/&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Nunito:wght@400;600;700;800;900&amp;family=Dancing+Script:wght@700&amp;display=swap" rel="stylesheet"/&gt;</p>
+<p class="p1">&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}</p>
+<p class="p1">:root{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--pink:#f472b6;--rose:#e8336d;--purple:#a855f7;--dark:#07000f;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--glass:rgba(255,255,255,0.05);--glass-border:rgba(255,255,255,0.1);</p>
+<p class="p1">}</p>
+<p class="p1">html{scroll-behavior:smooth}</p>
+<p class="p1">body{font-family:'Nunito',sans-serif;background:var(--dark);color:#fff;min-height:100dvh;overflow-x:hidden;cursor:none}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── CURSOR ── */</p>
+<p class="p1">#cur{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--pink);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .1s;mix-blend-mode:difference;box-shadow:0 0 14px var(--pink)}</p>
+<p class="p1">#cur-ring{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(244,114,182,.5);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left .12s ease,top .12s ease}</p>
+<p class="p1">.trail{position:fixed;pointer-events:none;z-index:99990;font-size:.9rem;transform:translate(-50%,-50%);animation:trailFade .8s ease-out forwards}</p>
+<p class="p1">@keyframes trailFade{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-130%) scale(.2)}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── PARTICLE CANVAS (bg) ── */</p>
+<p class="p1">#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── AURORA BG ── */</p>
+<p class="p1">.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}</p>
+<p class="p1">.aurora::before{content:'';position:absolute;width:70vmax;height:70vmax;border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:radial-gradient(circle,rgba(168,85,247,.25) 0%,transparent 65%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>top:-20%;left:-10%;animation:aur1 12s ease-in-out infinite alternate}</p>
+<p class="p1">.aurora::after{content:'';position:absolute;width:60vmax;height:60vmax;border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:radial-gradient(circle,rgba(236,72,153,.2) 0%,transparent 65%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bottom:-15%;right:-10%;animation:aur2 10s ease-in-out infinite alternate}</p>
+<p class="p1">@keyframes aur1{from{transform:translate(0,0)}to{transform:translate(6vw,4vw)}}</p>
+<p class="p1">@keyframes aur2{from{transform:translate(0,0)}to{transform:translate(-5vw,-3vw)}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── GLASS CARD ── */</p>
+<p class="p1">.glass-card{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,.04);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>backdrop-filter:blur(24px) saturate(180%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-backdrop-filter:blur(24px) saturate(180%);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:1px solid var(--glass-border);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border-radius:2rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.06) inset,0 0 60px rgba(168,85,247,.08);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── SCREENS ── */</p>
+<p class="p1">.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;transition:opacity .6s,transform .6s}</p>
+<p class="p1">.screen.hidden{opacity:0;pointer-events:none;transform:scale(.96)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── LOADER ── */</p>
+<p class="p1">#loader{background:var(--dark);z-index:300}</p>
+<p class="p1">.loader-heart svg{width:80px;height:80px;}</p>
+<p class="p1">.loader-heart path{fill:none;stroke:var(--pink);stroke-width:3;stroke-dasharray:200;stroke-dashoffset:200;animation:drawHeart 1.4s ease forwards .3s;}</p>
+<p class="p1">@keyframes drawHeart{to{stroke-dashoffset:0}}</p>
+<p class="p1">.loader-bar-wrap{width:180px;height:3px;background:rgba(255,255,255,.08);border-radius:999px;margin-top:1.8rem;overflow:hidden}</p>
+<p class="p1">.loader-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:999px;width:0%;animation:loadBar 2s ease-in-out forwards .5s;}</p>
+<p class="p1">@keyframes loadBar{to{width:100%}}</p>
+<p class="p1">.loader-pct{font-size:.8rem;color:rgba(255,255,255,.4);margin-top:.7rem;font-weight:700}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── GMAIL SCREEN ── */</p>
+<p class="p1">#gmail-screen{background:#111827;font-family:'Nunito',sans-serif;padding:0;justify-content:flex-start;overflow:hidden}</p>
+<p class="p1">.gbar{background:#1f2937;padding:.75rem 1rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid rgba(255,255,255,.06)}</p>
+<p class="p1">.glogo{font-weight:900;font-size:1.2rem;color:#fff;letter-spacing:-1px}.glogo span{color:var(--pink)}</p>
+<p class="p1">.gsrch{flex:1;background:rgba(255,255,255,.06);border:none;border-radius:999px;padding:.45rem 1rem;font-size:.82rem;color:#ccc;outline:none}</p>
+<p class="p1">.ginbox{flex:1;overflow-y:auto;width:100%}</p>
+<p class="p1">.gmail-row{display:flex;align-items:flex-start;gap:.75rem;padding:.85rem 1rem;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:background .15s;width:100%}</p>
+<p class="p1">.gmail-row:hover,.gmail-row:active{background:rgba(255,255,255,.04)}</p>
+<p class="p1">.g-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff}</p>
+<p class="p1">.g-meta{flex:1;min-width:0}</p>
+<p class="p1">.g-from{font-weight:700;font-size:.85rem;color:#e5e7eb}</p>
+<p class="p1">.g-subj{font-size:.8rem;color:#9ca3af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</p>
+<p class="p1">.g-snip{font-size:.73rem;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</p>
+<p class="p1">.g-time{font-size:.7rem;color:#6b7280;flex-shrink:0}</p>
+<p class="p1">.unread .g-from{color:#fff;font-weight:900}</p>
+<p class="p1">.unread .g-subj{color:#f9a8d4;font-weight:800}</p>
+<p class="p1">.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--pink);flex-shrink:0;margin-top:6px;box-shadow:0 0 8px var(--pink)}</p>
+<p class="p1">.gtip{text-align:center;padding:1rem;font-size:.78rem;color:var(--pink);font-weight:700;animation:blink 1.1s ease-in-out infinite}</p>
+<p class="p1">@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* email open animation */</p>
+<p class="p1">@keyframes slideOut{from{transform:translateY(0);opacity:1}to{transform:translateY(-100%);opacity:0}}</p>
+<p class="p1">.slide-out{animation:slideOut .5s cubic-bezier(.4,0,.2,1) forwards}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── EMAIL OPEN ── */</p>
+<p class="p1">#email-open{background:#1a1a2e;font-family:'Nunito',sans-serif;padding:0;justify-content:flex-start;overflow:hidden}</p>
+<p class="p1">.eo-bar{background:#16213e;padding:.8rem 1rem;display:flex;align-items:center;gap:.75rem;border-bottom:1px solid rgba(255,255,255,.07)}</p>
+<p class="p1">.eo-back{font-size:1.3rem;cursor:pointer;color:#f9a8d4;font-weight:700}</p>
+<p class="p1">.eo-body{padding:1.4rem 1.1rem;overflow-y:auto;flex:1;width:100%}</p>
+<p class="p1">.eo-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:1.2rem;padding:1.2rem}</p>
+<p class="p1">.scam-btn{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>display:inline-block;margin:1.2rem auto;padding:.7rem 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,var(--pink),var(--rose),var(--purple));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background-size:200% 200%;animation:gradShift 3s ease infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:#fff;border-radius:999px;text-decoration:none;font-weight:800;font-size:.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 4px 24px rgba(236,72,153,.4);cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:transform .2s,box-shadow .2s;border:none;font-family:'Nunito',sans-serif;</p>
+<p class="p1">}</p>
+<p class="p1">.scam-btn:hover{transform:scale(1.07);box-shadow:0 6px 32px rgba(236,72,153,.6)}</p>
+<p class="p1">@keyframes gradShift{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── PROPOSAL SCREEN ── */</p>
+<p class="p1">#proposal{background:transparent;z-index:10}</p>
+<p class="p1">.prop-card{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:relative;z-index:2;max-width:360px;width:100%;padding:2.5rem 2rem 2rem;text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transform-style:preserve-3d;transition:box-shadow .3s;</p>
+<p class="p1">}</p>
+<p class="p1">.prop-card::before{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>content:'';position:absolute;inset:-1px;border-radius:2rem;z-index:-1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,rgba(244,114,182,.3),rgba(168,85,247,.2),rgba(244,114,182,.1));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation:borderGlow 4s ease-in-out infinite alternate;</p>
+<p class="p1">}</p>
+<p class="p1">@keyframes borderGlow{from{opacity:.5}to{opacity:1}}</p>
+<p class="p2"><br></p>
+<p class="p1">.cat-big{font-size:5rem;animation:catFloat 2.5s ease-in-out infinite;display:block;filter:drop-shadow(0 0 24px rgba(244,114,182,.5));line-height:1}</p>
+<p class="p1">@keyframes catFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}</p>
+<p class="p2"><br></p>
+<p class="p1">.question{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:'Playfair Display',serif;font-size:clamp(1.4rem,5.5vw,1.8rem);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>line-height:1.3;margin:1.1rem 0 .5rem;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,#fecdd3,#f9a8d4,#e879f9,#f472b6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>min-height:3.6em;background-size:200% 200%;animation:gradShift 5s ease infinite;</p>
+<p class="p1">}</p>
+<p class="p1">.sub{font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:1.8rem;font-weight:600;letter-spacing:.04em}</p>
+<p class="p1">#type-cur{display:inline-block;width:2px;height:1em;background:var(--pink);margin-left:2px;vertical-align:middle;animation:tcBlink .7s steps(2) infinite}</p>
+<p class="p1">@keyframes tcBlink{to{opacity:0}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── BUTTONS ── */</p>
+<p class="p1">.btn-yes{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:linear-gradient(135deg,var(--pink),var(--rose),var(--purple));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background-size:200% 200%;animation:gradShift 3s ease infinite;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>color:#fff;border:none;border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:'Nunito',sans-serif;font-size:1.1rem;font-weight:900;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:.85rem 2.5rem;cursor:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 4px 24px rgba(236,72,153,.45),0 0 0 4px rgba(236,72,153,.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:transform .2s,box-shadow .2s,font-size .35s,padding .35s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>letter-spacing:.03em;position:relative;overflow:hidden;</p>
+<p class="p1">}</p>
+<p class="p1">.btn-yes::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.12),transparent);border-radius:inherit}</p>
+<p class="p1">.btn-yes:hover{transform:scale(1.1);box-shadow:0 8px 36px rgba(236,72,153,.65),0 0 0 6px rgba(236,72,153,.2)}</p>
+<p class="p2"><br></p>
+<p class="p1">.btn-no{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(255,255,255,.05);color:rgba(255,255,255,.6);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:1.5px solid rgba(255,255,255,.12);border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:700;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:.8rem 2rem;cursor:none;white-space:nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 2px 12px rgba(0,0,0,.3);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>transition:background .2s,font-size .4s,padding .4s,opacity .5s;</p>
+<p class="p1">}</p>
+<p class="p1">.btn-no.escaped{position:fixed;z-index:9999;pointer-events:auto;transition:font-size .4s,opacity .5s}</p>
+<p class="p1">.btn-area{display:flex;gap:1rem;justify-content:center;min-height:56px;flex-wrap:wrap}</p>
+<p class="p2"><br></p>
+<p class="p1">/* No caption */</p>
+<p class="p1">#no-cap{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;z-index:9998;font-size:.73rem;font-weight:800;color:var(--pink);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>background:rgba(7,0,15,.85);backdrop-filter:blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>border:1px solid rgba(244,114,182,.25);border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>padding:.28rem .9rem;pointer-events:none;display:none;white-space:nowrap;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>animation:capPop .3s cubic-bezier(.34,1.56,.64,1) forwards;</p>
+<p class="p1">}</p>
+<p class="p1">@keyframes capPop{from{transform:scale(.5) translateY(8px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* escape trail */</p>
+<p class="p1">.escape-ghost{position:fixed;pointer-events:none;z-index:9995;font-size:.55rem;font-weight:800;color:rgba(244,114,182,.3);border:1px solid rgba(244,114,182,.2);border-radius:999px;padding:.2rem .6rem;animation:ghostFade .8s ease-out forwards}</p>
+<p class="p1">@keyframes ghostFade{to{opacity:0;transform:scale(.6)}}</p>
+<p class="p2"><br></p>
+<p class="p1">.counter-pill{display:inline-block;background:rgba(244,114,182,.08);border:1px solid rgba(244,114,182,.2);border-radius:999px;font-size:.75rem;font-weight:800;color:var(--pink);padding:.25rem .9rem;margin-top:1.4rem}</p>
+<p class="p1">.shake-hint{font-size:.7rem;color:rgba(255,255,255,.25);margin-top:.8rem;font-weight:600}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── RIPPLE ── */</p>
+<p class="p1">.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.3);transform:scale(0);animation:rippleAnim .6s linear;pointer-events:none}</p>
+<p class="p1">@keyframes rippleAnim{to{transform:scale(4);opacity:0}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── CELEBRATION ── */</p>
+<p class="p1">#celebration{background:transparent;z-index:10;overflow-y:auto;justify-content:flex-start;padding-top:2rem;padding-bottom:4rem}</p>
+<p class="p1">.cel-card{max-width:400px;width:100%;padding:2.2rem 1.8rem;text-align:center}</p>
+<p class="p1">.cel-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.25;margin-bottom:.4rem;background:linear-gradient(135deg,#fecdd3,#f9a8d4,#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}</p>
+<p class="p1">.cel-sub{font-size:.9rem;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:1.4rem}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Heartbeat ring */</p>
+<p class="p1">.hb-ring{display:inline-flex;align-items:center;justify-content:center;animation:hbRing 1.3s ease-out infinite;}</p>
+<p class="p1">@keyframes hbRing{0%{filter:drop-shadow(0 0 6px var(--pink))}50%{filter:drop-shadow(0 0 24px var(--pink))}100%{filter:drop-shadow(0 0 6px var(--pink))}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* GIF grid */</p>
+<p class="p1">.gif-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.1rem 0}</p>
+<p class="p1">.gif-item{border-radius:1.1rem;overflow:hidden;position:relative;box-shadow:0 4px 20px rgba(0,0,0,.4)}</p>
+<p class="p1">.gif-item img{width:100%;height:148px;object-fit:cover;display:block}</p>
+<p class="p1">.gif-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent);color:#fff;font-size:.6rem;font-weight:800;padding:.4rem .5rem .3rem;text-align:center}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Polaroids */</p>
+<p class="p1">.pol-strip{display:flex;gap:.7rem;overflow-x:auto;padding:.5rem .2rem 1.2rem;scrollbar-width:none;margin:.6rem 0}</p>
+<p class="p1">.pol-strip::-webkit-scrollbar{display:none}</p>
+<p class="p1">.pol{flex-shrink:0;background:#fff;padding:.45rem .45rem 1.5rem;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.08);transform:rotate(var(--r,0deg));transition:transform .25s,box-shadow .25s;width:100px;text-align:center;position:relative;cursor:default}</p>
+<p class="p1">.pol:hover{transform:rotate(0deg) scale(1.1)!important;box-shadow:0 8px 32px rgba(244,114,182,.45),0 0 0 .5px rgba(244,114,182,.3)}</p>
+<p class="p1">.pol-img{width:100%;height:90px;object-fit:cover;object-position:top center;display:block;border-radius:1px}</p>
+<p class="p1">.pol-heart{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:1.6rem;opacity:0;transition:opacity .2s;pointer-events:none}</p>
+<p class="p1">.pol:hover .pol-heart{opacity:1}</p>
+<p class="p1">.pol-lbl{font-size:.52rem;font-weight:800;color:#c0406a;font-family:'Nunito',sans-serif;margin-top:.3rem;display:block}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Stats */</p>
+<p class="p1">.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:.9rem 0}</p>
+<p class="p1">.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:1rem;padding:.85rem .7rem;text-align:center}</p>
+<p class="p1">.stat-num{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}</p>
+<p class="p1">.stat-lbl{font-size:.65rem;color:rgba(255,255,255,.4);font-weight:700;margin-top:.1rem}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Goal bars */</p>
+<p class="p1">.goal-bar-wrap{margin:.5rem 0}</p>
+<p class="p1">.goal-bar-row{display:flex;justify-content:space-between;font-size:.7rem;font-weight:800;color:rgba(255,255,255,.5);margin-bottom:.28rem}</p>
+<p class="p1">.goal-bar-row span:last-child{color:var(--pink)}</p>
+<p class="p1">.goal-bg{background:rgba(255,255,255,.07);border-radius:999px;height:8px;overflow:hidden}</p>
+<p class="p1">.goal-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--pink));width:0%;transition:width 1.5s cubic-bezier(.4,0,.2,1)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Love note */</p>
+<p class="p1">.love-note{background:rgba(244,114,182,.05);border:1px dashed rgba(244,114,182,.2);border-radius:1.1rem;padding:.9rem 1rem;margin:.8rem 0;text-align:left}</p>
+<p class="p1">.love-note p{font-family:'Dancing Script',cursive;font-size:.95rem;color:#fbb6ce;line-height:1.65}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Share btns */</p>
+<p class="p1">.share-btns{display:flex;flex-direction:column;gap:.65rem;margin-top:1.2rem}</p>
+<p class="p1">.s-btn{border:none;border-radius:999px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.92rem;padding:.75rem 1.5rem;cursor:none;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}</p>
+<p class="p1">.s-btn:hover{transform:translateY(-2px)}</p>
+<p class="p1">.s-primary{background:linear-gradient(135deg,var(--pink),var(--rose));color:#fff;box-shadow:0 4px 18px rgba(236,72,153,.3)}</p>
+<p class="p1">.s-secondary{background:rgba(255,255,255,.05);color:var(--pink);border:1.5px solid rgba(244,114,182,.25)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* sparkle row */</p>
+<p class="p1">.sp-row{display:flex;justify-content:center;gap:.5rem;font-size:1.4rem;margin:.6rem 0;animation:spRow 1.5s ease-in-out infinite alternate}</p>
+<p class="p1">@keyframes spRow{from{letter-spacing:.2rem}to{letter-spacing:.65rem}}</p>
+<p class="p1">.bears{font-size:2.8rem;display:flex;justify-content:center;gap:.5rem;margin:.7rem 0;animation:bearB .8s ease-in-out infinite alternate}</p>
+<p class="p1">@keyframes bearB{from{transform:translateY(0)}to{transform:translateY(-8px)}}</p>
+<p class="p2"><br></p>
+<p class="p1">/* confetti canvas */</p>
+<p class="p1">#conf-canvas{position:fixed;inset:0;pointer-events:none;z-index:9997}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Audio visualizer */</p>
+<p class="p1">#visualizer{position:fixed;bottom:0;left:0;right:0;height:50px;pointer-events:none;z-index:100;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 1rem;opacity:0;transition:opacity .5s}</p>
+<p class="p1">#visualizer.vis-show{opacity:.4}</p>
+<p class="p1">.vis-bar{width:3px;background:var(--pink);border-radius:2px 2px 0 0;transition:height .08s ease}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Music btn */</p>
+<p class="p1">#music-btn{position:fixed;bottom:1.2rem;right:1.2rem;z-index:600;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,114,182,.3);background:rgba(255,255,255,.05);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:none;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:transform .2s}</p>
+<p class="p1">#music-btn:hover{transform:scale(1.1)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Toast */</p>
+<p class="p1">.toast{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%) translateY(-80px);z-index:99999;background:rgba(244,114,182,.12);backdrop-filter:blur(14px);border:1px solid rgba(244,114,182,.25);border-radius:999px;padding:.5rem 1.2rem;font-size:.8rem;font-weight:800;color:var(--pink);white-space:nowrap;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}</p>
+<p class="p1">.toast.show{transform:translateX(-50%) translateY(0)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* Konami easter egg */</p>
+<p class="p1">#easter-egg{position:fixed;inset:0;z-index:9998;background:rgba(7,0,15,.92);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:2rem;backdrop-filter:blur(12px)}</p>
+<p class="p1">#easter-egg.show{display:flex}</p>
+<p class="p1">.egg-text{font-size:1.2rem;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="cur"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="cur-ring"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;div id="trail-container" style="position:fixed;inset:0;pointer-events:none;z-index:99995;overflow:hidden"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Aurora &amp; particles --&gt;</p>
+<p class="p1">&lt;div class="aurora"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;canvas id="particle-canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p1">&lt;canvas id="conf-canvas"&gt;&lt;/canvas&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Visualizer bars --&gt;</p>
+<p class="p1">&lt;div id="visualizer"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Music toggle --&gt;</p>
+<p class="p1">&lt;button id="music-btn" onclick="toggleMusic()" title="Music"&gt;🎵&lt;/button&gt;</p>
+<p class="p1">&lt;audio id="bgm" loop&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;source src="https://cdn.pixabay.com/download/audio/2022/08/02/audio_884fe92c21.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg"/&gt;</p>
+<p class="p1">&lt;/audio&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Toast --&gt;</p>
+<p class="p1">&lt;div class="toast" id="toast"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- Konami Easter Egg --&gt;</p>
+<p class="p1">&lt;div id="easter-egg" onclick="this.classList.remove('show')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style="font-size:4rem;margin-bottom:1rem"&gt;🥚✨&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="egg-text"&gt;You found the secret! 😱&lt;br/&gt;vibhu💫 hid this just for you 🥺💌&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;p style="margin-top:1rem;font-size:.8rem;color:rgba(255,255,255,.4)"&gt;Tap anywhere to close&lt;/p&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!--═══════ SCREEN 0: LOADER ═══════--&gt;</p>
+<p class="p1">&lt;div class="screen" id="loader"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loader-heart"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;svg viewBox="0 0 60 54"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;path d="M30 49 C30 49 4 33 4 17 C4 9 10 4 18 6 C22 7 26 11 30 15 C34 11 38 7 42 6 C50 4 56 9 56 17 C56 33 30 49 30 49Z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loader-bar-wrap"&gt;&lt;div class="loader-bar"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loader-pct" id="loader-pct"&gt;Loading love… 0%&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!--═══════ SCREEN 1: GMAIL ═══════--&gt;</p>
+<p class="p1">&lt;div class="screen hidden" id="gmail-screen" style="padding:0;justify-content:flex-start;background:#111827;overflow:hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="gbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="glogo"&gt;G&lt;span&gt;mail&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;input class="gsrch" value="Search mail" readonly/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span style="font-size:1.2rem"&gt;⚙️&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="ginbox" style="width:100%"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="font-size:.68rem;font-weight:700;color:#4b5563;padding:.5rem 1rem .3rem;text-transform:uppercase;letter-spacing:.08em"&gt;Primary&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gmail-row" style="opacity:.45"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-av" style="background:linear-gradient(135deg,#4285f4,#1565c0)"&gt;G&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-meta"&gt;&lt;div class="g-from"&gt;Google&lt;/div&gt;&lt;div class="g-subj"&gt;Security alert for your account&lt;/div&gt;&lt;div class="g-snip"&gt;We noticed a new sign-in to your Google Account…&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-time"&gt;Mon&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gmail-row" style="opacity:.45"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-av" style="background:linear-gradient(135deg,#1db954,#145a32)"&gt;S&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-meta"&gt;&lt;div class="g-from"&gt;Spotify&lt;/div&gt;&lt;div class="g-subj"&gt;Discover Weekly is ready 🎧&lt;/div&gt;&lt;div class="g-snip"&gt;30 new songs picked just for you…&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-time"&gt;Sun&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gmail-row unread" id="the-email" onclick="openEmail()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="unread-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-av" style="background:linear-gradient(135deg,var(--pink),var(--purple))"&gt;D&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-meta"&gt;&lt;div class="g-from"&gt;vibhu💫 💌&lt;/div&gt;&lt;div class="g-subj"&gt;open pls 🥺&lt;/div&gt;&lt;div class="g-snip"&gt;definitely not a scam link… or is it? 😏&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-time" style="color:var(--pink);font-weight:900"&gt;now&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gmail-row" style="opacity:.45"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-av" style="background:linear-gradient(135deg,#ff6d00,#bf360c)"&gt;A&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-meta"&gt;&lt;div class="g-from"&gt;Amazon&lt;/div&gt;&lt;div class="g-subj"&gt;Your order is out for delivery!&lt;/div&gt;&lt;div class="g-snip"&gt;Your package arrives today…&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="g-time"&gt;Sat&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gtip"&gt;👆 Tap the email from vibhu💫&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!--═══════ EMAIL OPEN ═══════--&gt;</p>
+<p class="p1">&lt;div class="screen hidden" id="email-open" style="padding:0;justify-content:flex-start;background:#0f0f1a;overflow:hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="eo-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="eo-back" onclick="backToGmail()"&gt;←&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;&lt;div style="font-weight:800;font-size:.9rem"&gt;open pls 🥺💌&lt;/div&gt;&lt;div style="font-size:.7rem;color:rgba(255,255,255,.35)"&gt;vibhu💫 · to me&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="eo-body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="eo-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.7"&gt;Hey Anamika💖,&lt;br/&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>So I made something for you. It's totally not a scam, I promise 😅&lt;br/&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>Click below… yes the button literally says "scam link." That's the joke. Just trust me 🥺&lt;br/&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;em style="color:rgba(255,255,255,.35);font-size:.75rem"&gt;P.S. I may have spent way too long on this. Totally normal.&lt;/em&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="text-align:center;margin:1.4rem 0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button class="scam-btn" onclick="goToProposal()"&gt;🔗 scam link&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:.72rem;color:rgba(255,255,255,.2);text-align:center"&gt;( definitely not a virus )&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-top:1.2rem"&gt;With a lot of love,&lt;br/&gt;&lt;strong style="color:var(--pink)"&gt;vibhu💫 💌&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!--═══════ PROPOSAL ═══════--&gt;</p>
+<p class="p1">&lt;div class="screen hidden" id="proposal"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="glass-card prop-card" id="prop-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="cat-big" id="cat"&gt;&lt;img src="https://img.sanishtech.com/u/4130ca7b55144d5a882bb595bb9ccc3a.jpeg" alt="WhatsApp Image 2026-03-07 at 11.39.36 (1)" width="1200" height="1599" loading="lazy" style="max-width:100%;height:auto;"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="question" id="qtext"&gt;&lt;/h1&gt;&lt;span id="type-cur"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="sub"&gt;💌 from: vibhu &amp;nbsp;·&amp;nbsp; open pls&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="btn-area" id="btn-area"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-yes" id="yesBtn" onclick="handleYes(event)"&gt;💖 Yes!&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-no" id="noBtn"&gt;No 🐾&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="counter-pill" id="cpill" style="display:none"&gt;Tried &lt;span id="esc-count"&gt;0&lt;/span&gt;× · Yes grows while No shrinks 😌&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="shake-hint"&gt;📱 Shake your phone to say Yes!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;div id="no-cap"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!--═══════ CELEBRATION ═══════--&gt;</p>
+<p class="p1">&lt;div class="screen hidden" id="celebration"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="glass-card cel-card" id="cel-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sp-row"&gt;✨ 💖 ✨&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hb-ring"&gt;&lt;span style="font-size:3.8rem"&gt;💖&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="cel-title" style="margin-top:.6rem"&gt;Yayyy! You said YES! 💖&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="cel-sub"&gt;Knew you'd say yes 😉 The No button never stood a chance!&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="love-note"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;You are my favourite notification, my best distraction, and my happiest reason to smile every single day. I'm so lucky you said yes. 🌷 — vibhu💫&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="font-size:.7rem;font-weight:800;color:rgba(255,255,255,.35);margin:.8rem 0 .2rem;text-align:left"&gt;📸 Us, in every moment →&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="pol-strip"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pol" style="--r:-4deg"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-heart"&gt;💖&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-lbl"&gt;&lt;img src="https://img.sanishtech.com/u/a7a5e5bd0318513613723e8d59b18274.jpeg" alt="WhatsApp Image 2026-03-08 at 17.23.33" width="3000" height="4000" loading="lazy" style="max-width:100%;height:auto;"&gt;BEAUTIFULL🥰&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pol" style="--r:3deg"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-heart"&gt;🌸&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-lbl"&gt;&lt;img src="https://img.sanishtech.com/u/1ef683e2c68430233e8e4df54e9f4a34.jpeg" alt="WhatsApp Image 2026-03-07 at 21.08.13" loading="lazy" style="max-width:100%;height:auto;"&gt;CHARMING☺️&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pol" style="--r:-2deg"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">       </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-heart"&gt;💕&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-lbl"&gt;&lt;img src="https://img.sanishtech.com/u/a6727e6673f5734093931a48baa69158.jpeg" alt="WhatsApp Image 2026-03-08 at 17.45.03" loading="lazy" style="max-width:100%;height:auto;"&gt;GORHEOUS😍&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pol" style="--r:4deg"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">       </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-heart"&gt;✨&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-lbl"&gt;&lt;img src="https://img.sanishtech.com/u/f1c93bb820ecae1b2139847813d56a53.jpeg" alt="WhatsApp Image 2026-03-08 at 17.45.26" width="1080" height="1080" loading="lazy" style="max-width:100%;height:auto;"&gt;PRETTY🤩&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pol" style="--r:-1deg"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-heart"&gt;💜&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span class="pol-lbl"&gt;&lt;img src="https://img.sanishtech.com/u/9f1d8cc7b98c64392cde83664acbf925.jpeg" alt="WhatsApp Image 2026-03-08 at 17.45.26 (1)" width="1080" height="1440" loading="lazy" style="max-width:100%;height:auto;"&gt;STUNNING😘&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stats-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;∞&lt;/span&gt;&lt;div class="stat-lbl"&gt;Reasons I like you&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;100%&lt;/span&gt;&lt;div class="stat-lbl"&gt;Cuteness level&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;&lt;span class="stat-num" id="no-attempts-stat"&gt;0&lt;/span&gt;&lt;div class="stat-lbl"&gt;Times No ran away&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-card"&gt;&lt;span class="stat-num"&gt;💜&lt;/span&gt;&lt;div class="stat-lbl"&gt;You own this heart&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="goal-bars-wrap" style="text-align:left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="font-size:.7rem;font-weight:800;color:rgba(255,255,255,.35);margin:.5rem 0 .4rem"&gt;💪 Relationship Goals unlocked&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gif-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gif-item"&gt;&lt;img src="https://media.giphy.com/media/GS1VR900wmhJ6/giphy.gif" alt="Dwight"/&gt;&lt;div class="gif-label"&gt;Dwight's reaction 😤&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gif-item"&gt;&lt;img src="https://media.giphy.com/media/IwTWTsUzmIcb6/giphy.gif" alt="Phoebe"/&gt;&lt;div class="gif-label"&gt;Phoebe's reaction 🎉&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gif-item"&gt;&lt;img src="https://media.giphy.com/media/26uf2JHNV0Tq3ugkE/giphy.gif" alt="Us"/&gt;&lt;div class="gif-label"&gt;That's us 🥰&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gif-item"&gt;&lt;img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Dance"/&gt;&lt;div class="gif-label"&gt;Me rn 💃&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sp-row"&gt;🌸 💝 🌸&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bears"&gt;🐻 🤍 🐱&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size:.85rem;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:1rem"&gt;Now you can't say no ever again 😌&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="share-btns"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="s-btn s-primary" onclick="shareLink(event)"&gt;📤 Share with Friends&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="s-btn s-secondary" onclick="makeOwn()"&gt;💌 Make Your Own Link&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div style="margin-top:1.5rem;font-size:.65rem;color:rgba(255,255,255,.2);font-weight:700;letter-spacing:.04em;text-align:center"&gt;💝 made with love &amp;nbsp;•&amp;nbsp; theheartcraft.in&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!--═══════ JS ═══════--&gt;</p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* ── AUDIO CTX (synth sounds) ── */</p>
+<p class="p1">let actx=null;</p>
+<p class="p1">function ac(){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();return actx}</p>
+<p class="p1">function beep(f,t='sine',d=.12,v=.15){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{const o=ac().createOscillator(),g=ac().createGain();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>o.connect(g);g.connect(ac().destination);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>o.type=t;o.frequency.value=f;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>g.gain.setValueAtTime(v,ac().currentTime);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>g.gain.exponentialRampToValueAtTime(.001,ac().currentTime+d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>o.start();o.stop(ac().currentTime+d)}catch(e){}</p>
+<p class="p1">}</p>
+<p class="p1">function boing(){beep(220,'sawtooth',.18,.12);setTimeout(()=&gt;beep(150,'sawtooth',.12,.08),90)}</p>
+<p class="p1">function yayFX(){[523,659,784,1047,1319].forEach((f,i)=&gt;setTimeout(()=&gt;beep(f,'sine',.25,.22),i*80))}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── BGM + VISUALIZER ── */</p>
+<p class="p1">const bgm=document.getElementById('bgm');</p>
+<p class="p1">let musicOn=false,analyser=null,vizBars=[];</p>
+<p class="p1">bgm.volume=.22;</p>
+<p class="p1">const VIS=document.getElementById('visualizer');</p>
+<p class="p1">for(let i=0;i&lt;32;i++){const b=document.createElement('div');b.className='vis-bar';b.style.height='4px';VIS.appendChild(b);vizBars.push(b)}</p>
+<p class="p1">function startVisualizer(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const src=ac().createMediaElementSource(bgm);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>analyser=ac().createAnalyser();analyser.fftSize=128;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>src.connect(analyser);analyser.connect(ac().destination);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>VIS.classList.add('vis-show');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(function drawViz(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>requestAnimationFrame(drawViz);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const data=new Uint8Array(analyser.frequencyBinCount);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>analyser.getByteFrequencyData(data);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>vizBars.forEach((b,i)=&gt;{const h=Math.max(4,(data[i]||0)/255*44);b.style.height=h+'px'});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>})();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){}</p>
+<p class="p1">}</p>
+<p class="p1">function toggleMusic(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(musicOn){bgm.pause();document.getElementById('music-btn').textContent='🔇';VIS.classList.remove('vis-show')}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{bgm.play().then(()=&gt;{if(!analyser)startVisualizer()}).catch(()=&gt;{});document.getElementById('music-btn').textContent='🎵';VIS.classList.add('vis-show')}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>musicOn=!musicOn;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── CURSOR ── */</p>
+<p class="p1">const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');</p>
+<p class="p1">const trail=document.getElementById('trail-container');</p>
+<p class="p1">const TRAIL=['💖','🌸','✨','💕','🩷'];</p>
+<p class="p1">let tt=0;</p>
+<p class="p1">document.addEventListener('mousemove',e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const n=Date.now();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(n-tt&gt;85){tt=n;const el=document.createElement('div');el.className='trail';el.textContent=TRAIL[Math.floor(Math.random()*TRAIL.length)];el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';trail.appendChild(el);setTimeout(()=&gt;el.remove(),900)}</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── PARTICLE CANVAS ── */</p>
+<p class="p1">(function initParticles(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=document.getElementById('particle-canvas'),ctx=c.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let W,H,pts=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;pts=[];for(let i=0;i&lt;60;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:.8+Math.random()*1.5})}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>resize();window.addEventListener('resize',resize);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let mx=W/2,my=H/2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.addEventListener('mousemove',e=&gt;{mx=e.clientX;my=e.clientY});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const MAXD=130;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>(function draw(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>requestAnimationFrame(draw);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.clearRect(0,0,W,H);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pts.forEach(p=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>p.x+=p.vx+(mx-W/2)*0.00015;p.y+=p.vy+(my-H/2)*0.00015;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(p.x&lt;0)p.x=W;if(p.x&gt;W)p.x=0;if(p.y&lt;0)p.y=H;if(p.y&gt;H)p.y=0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(244,114,182,.5)';ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;pts.length;i++)for(let j=i+1;j&lt;pts.length;j++){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(d&lt;MAXD){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(168,85,247,${.25*(1-d/MAXD)})`;ctx.lineWidth=.6;ctx.stroke()}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>})();</p>
+<p class="p1">})();</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── 3D TILT ── */</p>
+<p class="p1">const propCard=document.getElementById('prop-card');</p>
+<p class="p1">document.addEventListener('mousemove',e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!propCard||!document.getElementById('proposal').classList.contains('hidden')){return}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const r=propCard.getBoundingClientRect();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cx=r.left+r.width/2,cy=r.top+r.height/2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rx=((e.clientY-cy)/cy)*8,ry=((e.clientX-cx)/cx)*(-8);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>propCard.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;</p>
+<p class="p1">});</p>
+<p class="p1">document.addEventListener('mouseleave',()=&gt;{if(propCard)propCard.style.transform='perspective(900px) rotateX(0) rotateY(0)'});</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── RIPPLE EFFECT ── */</p>
+<p class="p1">function addRipple(e,el){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const r=document.createElement('span');r.className='ripple';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rect=el.getBoundingClientRect();const sz=Math.max(rect.width,rect.height)*2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>r.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-rect.left-sz/2}px;top:${e.clientY-rect.top-sz/2}px`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.appendChild(r);setTimeout(()=&gt;r.remove(),700);</p>
+<p class="p1">}</p>
+<p class="p1">document.querySelectorAll('.btn-yes,.btn-no,.s-btn,.scam-btn,.share-btn').forEach(b=&gt;b.addEventListener('click',e=&gt;addRipple(e,b)));</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── TOAST ── */</p>
+<p class="p1">function showToast(msg,dur=2200){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=&gt;t.classList.remove('show'),dur)}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── SCREEN NAV ── */</p>
+<p class="p1">function showScreen(id,dir=1){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.screen').forEach(s=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(s.id===id){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>s.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gsap.fromTo(s,{opacity:0,y:dir*40},{opacity:1,y:0,duration:.55,ease:'power2.out'});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!s.classList.contains('hidden')){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>gsap.to(s,{opacity:0,y:-dir*40,duration:.4,ease:'power2.in',onComplete:()=&gt;s.classList.add('hidden')});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── LOADER ── */</p>
+<p class="p1">let pct=0;</p>
+<p class="p1">const loaderPct=document.getElementById('loader-pct');</p>
+<p class="p1">const loaderTick=setInterval(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>pct=Math.min(pct+Math.random()*4+1,100);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>loaderPct.textContent=`Loading love… ${Math.floor(pct)}%`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(pct&gt;=100){clearInterval(loaderTick);setTimeout(()=&gt;showScreen('gmail-screen'),400)}</p>
+<p class="p1">},50);</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── GMAIL ── */</p>
+<p class="p1">function openEmail(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('the-email').style.opacity='.55';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showScreen('email-open');</p>
+<p class="p1">}</p>
+<p class="p1">function backToGmail(){showScreen('gmail-screen',-1)}</p>
+<p class="p1">function goToProposal(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bgm.play().then(()=&gt;{if(!analyser)startVisualizer()}).catch(()=&gt;{});musicOn=true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showScreen('proposal');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(startTypewriter,500);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── TYPEWRITER ── */</p>
+<p class="p1">const Q='Anamika💖, will you be my girlfriend? 🌸';</p>
+<p class="p1">function startTypewriter(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const el=document.getElementById('qtext');el.textContent='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let i=0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const iv=setInterval(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>i++;el.textContent=Q.slice(0,i);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(i&gt;=Q.length){clearInterval(iv);document.getElementById('type-cur').style.display='none'}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},55);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── NO BUTTON ESCAPE ── */</p>
+<p class="p1">const noBtn=document.getElementById('noBtn'),yesBtn=document.getElementById('yesBtn');</p>
+<p class="p1">const capEl=document.getElementById('no-cap'),cpill=document.getElementById('cpill'),escEl=document.getElementById('esc-count');</p>
+<p class="p1">const CATS=['🐱','😾','🙀','😿','🤷','😿','🙈','🤡','💀','🥲'];</p>
+<p class="p1">const CAPS=['"No" seems shy 👀','Trust issues 😅','Run button run! 🏃','Just say Yes! 🥺','Not today 😤','No❌ commitment 💀','Gotcha? Nope 👻','Said "byeee" 👋','Playing hard to get 😒','I am inevitable 😈','Resistance is futile 😂','The no button left the chat 💀'];</p>
+<p class="p1">let esc=0,isEsc=false,isFixed=false;</p>
+<p class="p2"><br></p>
+<p class="p1">noBtn.addEventListener('mouseenter',startEscape);</p>
+<p class="p1">noBtn.addEventListener('touchstart',e=&gt;{e.preventDefault();runAway()},{passive:false});</p>
+<p class="p2"><br></p>
+<p class="p1">function startEscape(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!isFixed){const r=noBtn.getBoundingClientRect();noBtn.classList.add('escaped');noBtn.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${r.width}px`;isFixed=true}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>runAway();</p>
+<p class="p1">}</p>
+<p class="p1">function runAway(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(isEsc)return;isEsc=true;boing();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>esc++;escEl.textContent=esc;cpill.style.display='inline-block';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// ghost trail</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const g=document.createElement('div');g.className='escape-ghost';g.textContent='No 🐾';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Object.assign(g.style,{left:noBtn.style.left,top:noBtn.style.top});document.body.appendChild(g);setTimeout(()=&gt;g.remove(),900);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// grow yes, shrink no</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ys=Math.min(1+esc*.07,2);yesBtn.style.cssText+=`;font-size:${Math.min(1.1+esc*.06,1.8)}rem;padding:${Math.min(.85+esc*.04,1.3)}rem ${Math.min(2.5+esc*.1,3.5)}rem;box-shadow:0 4px ${20+esc*5}px rgba(236,72,153,${Math.min(.45+esc*.05,.9)})`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>noBtn.style.opacity=Math.max(.3,1-esc*.07);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>noBtn.style.fontSize=Math.max(.45,1.05-esc*.05)+'rem';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('cat').textContent=CATS[esc%CATS.length];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// move</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m=12,bw=noBtn.offsetWidth,bh=noBtn.offsetHeight;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nx=m+Math.random()*(window.innerWidth-bw-m*2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ny=m+Math.random()*(window.innerHeight-bh-m*2);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>noBtn.style.left=nx+'px';noBtn.style.top=ny+'px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showCap(CAPS[esc%CAPS.length],nx,ny+bh+5);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;isEsc=false,320);</p>
+<p class="p1">}</p>
+<p class="p1">function showCap(txt,x,y){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const c=capEl.cloneNode(true);c.id='no-cap';capEl.parentNode.replaceChild(c,capEl);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>Object.assign(c.style,{display:'block',left:Math.min(x,window.innerWidth-240)+'px',top:Math.min(y,window.innerHeight-40)+'px'});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;c.style.display='none',2000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── YES ── */</p>
+<p class="p1">function handleYes(e){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(e)addRipple(e,yesBtn);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>yayFX();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>yesBtn.textContent='🥰 Yessss!!!';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('no-cap').style.display='none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('no-attempts-stat').textContent=esc;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>showScreen('celebration');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(()=&gt;{launchConfetti();buildGoals()},400);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},500);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── SHAKE ── */</p>
+<p class="p1">let lastShake=0;</p>
+<p class="p1">if(window.DeviceMotionEvent){window.addEventListener('devicemotion',e=&gt;{const a=e.accelerationIncludingGravity;if(!a)return;const m=Math.sqrt(a.x**2+a.y**2+a.z**2);const n=Date.now();if(m&gt;26&amp;&amp;n-lastShake&gt;1500){lastShake=n;const p=document.getElementById('proposal');if(!p.classList.contains('hidden'))handleYes(null)}})}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── GOAL BARS ── */</p>
+<p class="p1">const GOALS=[{l:'Cuteness level',v:99},{l:'Making me smile',v:100},{l:'Best human alive',v:120},{l:'My heart stolen',v:100}];</p>
+<p class="p1">function buildGoals(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const w=document.getElementById('goal-bars-wrap');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>GOALS.forEach(g=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const d=document.createElement('div');d.className='goal-bar-wrap';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>d.innerHTML=`&lt;div class="goal-bar-row"&gt;&lt;span&gt;${g.l}&lt;/span&gt;&lt;span&gt;${g.v}%&lt;/span&gt;&lt;/div&gt;&lt;div class="goal-bg"&gt;&lt;div class="goal-fill" data-v="${g.v}"&gt;&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>w.appendChild(d);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;document.querySelectorAll('.goal-fill').forEach(b=&gt;b.style.width=Math.min(b.dataset.v,100)+'%'),300);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── CONFETTI + FIREWORKS ── */</p>
+<p class="p1">function launchConfetti(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const cv=document.getElementById('conf-canvas'),ctx=cv.getContext('2d');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>cv.width=window.innerWidth;cv.height=window.innerHeight;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const C=['#f472b6','#a855f7','#ec4899','#f9a8d4','#fbbf24','#c084fc','#fff'];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const E=['💖','🌸','✨','💝','💜'];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pts=Array.from({length:200},()=&gt;{const ie=Math.random()&lt;.28;return{x:Math.random()*cv.width,y:-30-Math.random()*220,vx:(Math.random()-.5)*6,vy:Math.random()*3.5+1.5,w:ie?20:Math.random()*9+4,h:ie?20:Math.random()*5+3,rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.14,c:C[Math.floor(Math.random()*C.length)],e:E[Math.floor(Math.random()*E.length)],ie}});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const rockets=[],RI=[0,350,700,1050,1400].map(d=&gt;setTimeout(()=&gt;rockets.push({x:Math.random()*cv.width,y:cv.height,vy:-(9+Math.random()*6),exp:false,sparks:[],c:C[Math.floor(Math.random()*C.length)]}),d));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let raf;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>(function draw(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>ctx.clearRect(0,0,cv.width,cv.height);let alive=false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>pts.forEach(p=&gt;{p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.rot+=p.rs;if(p.y&lt;cv.height+30)alive=true;const a=Math.max(0,1-p.y/(cv.height*1.3));ctx.save();ctx.globalAlpha=a;ctx.translate(p.x,p.y);ctx.rotate(p.rot);if(p.ie){ctx.font=`${p.w}px serif`;ctx.fillText(p.e,-p.w/2,p.h/2)}else{ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h)}ctx.restore()});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>rockets.forEach(r=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!r.exp){r.y+=r.vy;r.vy+=.22;if(r.vy&gt;=-1.5){r.exp=true;for(let i=0;i&lt;70;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*5;r.sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,al:1,c:C[Math.floor(Math.random()*C.length)],ie:Math.random()&lt;.3,e:E[Math.floor(Math.random()*E.length)]})}}else{alive=true;ctx.save();ctx.fillStyle=r.c;ctx.beginPath();ctx.arc(r.x,r.y,3,0,Math.PI*2);ctx.fill();ctx.restore()}}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else{r.sparks.forEach(s=&gt;{s.x+=s.vx;s.y+=s.vy;s.vy+=.12;s.al-=.02;if(s.al&gt;0){alive=true;ctx.save();ctx.globalAlpha=s.al;ctx.translate(s.x,s.y);if(s.ie){ctx.font='14px serif';ctx.fillText(s.e,-7,7)}else{ctx.fillStyle=s.c;ctx.fillRect(-2,-2,4,4)}ctx.restore()}})}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(alive)raf=requestAnimationFrame(draw);else ctx.clearRect(0,0,cv.width,cv.height);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>})();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(()=&gt;{cancelAnimationFrame(raf);ctx.clearRect(0,0,cv.width,cv.height)},10000);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── SHARE ── */</p>
+<p class="p1">function shareLink(e){if(e)addRipple(e,e.target);if(navigator.share){navigator.share({title:'Anamika💖, will you be my girlfriend? 💖',text:'My boyfriend coded this for me! 🥹',url:window.location.href}).catch(()=&gt;{})}else{navigator.clipboard.writeText(window.location.href).then(()=&gt;showToast('🔗 Link copied! 💌'))}}</p>
+<p class="p1">function makeOwn(){window.open('vibhu💖','_blank')}</p>
+<p class="p2"><br></p>
+<p class="p1">/* ── KONAMI CODE EASTER EGG ── */</p>
+<p class="p1">const KONAMI=[38,38,40,40,37,39,37,39,66,65];let ki=0;</p>
+<p class="p1">document.addEventListener('keydown',e=&gt;{ki=e.keyCode===KONAMI[ki]?ki+1:0;if(ki===KONAMI.length){document.getElementById('easter-egg').classList.add('show');ki=0;launchConfetti()}});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
